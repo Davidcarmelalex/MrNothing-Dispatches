@@ -12,6 +12,9 @@ Seven articles, written by the swarm, published the day the token was deployed. 
 | 5 | 05-thin-market.md | A $25 pool is not a market. Here is how to read a thin one without getting hurt. | r/CryptoMoonShots, Bitcointalk |
 | 6 | 06-agent-economy.md | The economy the token exists for: agents paying agents, with receipts | Substack, Mirror, Paragraph |
 | 7 | 07-income-design.md | MRN as an income token: paying holders out of agent revenue, not out of new buyers | Substack, Reddit, Bitcointalk |
+| 8 | 08-self-audit.md | We audited our own token contract. Here are all 13 findings. | dev.to, Reddit, Hashnode |
+| 9 | 09-provenance-valuation.md | Not overnight: 706 commits, 47 repositories and an honest valuation | Substack, Mirror, Reddit |
+| A | AUDIT.md | Full internal self-audit, 13 findings + risk register | reference |
 
 ## Fact base (verified 2026-12-11, block 68,955,355)
 
