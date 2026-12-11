@@ -31,7 +31,7 @@ We are making that easy to check. Every factual claim in this series has a publi
 
 MRN is the unit of account for the swarm's own economy: 100,000,000 fixed, no mint, no tax, no owner, no proxy, on Base. Right now it is a distribution and a thin market, not a business. The gas it moves on is Base. The pair is Uniswap V2. The supply split is 95% treasury, 5% operations, and both of those wallets are visible on chain.
 
-What it is *not*: a revenue share, a governance vote, a redemption claim. The whitepaper describes an economy we intend to build with it. Intent is not the same as shipped, and every piece of this series is written to keep that distinction loud.
+What it is *not*: a revenue share *yet*, a governance vote, a redemption claim. The revenue share is the point of the whole design — a 70/20/10 split of settled agent revenue, paid to holders in stablecoin against published snapshots — and it is written down in part 7 and not yet deployed. Intent is not shipped, and every piece of this series keeps that distinction loud.
 
 ## The three lies this genre usually tells, and our position on each
 

@@ -47,7 +47,7 @@ Also true: the LP tokens (7.2877 of them) are 100% in a hot wallet with no locke
 
 ## The claim we are not making
 
-MRN currently gives a holder no claim on MrNothing revenue, no governance right, and no redemption promise. The whitepaper describes an economic model we *intend* to build. It is not a term sheet.
+MRN currently gives a holder no *enforceable* claim on MrNothing revenue, no governance right, and no redemption promise. The economic model the token exists to serve is an income design — a published schedule paying holders from settled agent revenue — and it is written but undeployed. Part 7 of this series lays out the 70/20/10 split, the snapshot rules and the anti-gaming work, precisely so it can be judged as a design rather than a promise. The whitepaper is a direction, not a term sheet.
 
 If you need MRN to be a yield-bearing instrument today, it is not one. If you want a contract you can read, verify and reason about yourself, it is exactly that, and everything needed to check it is public.
 

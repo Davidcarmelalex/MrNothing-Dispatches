@@ -18,7 +18,7 @@ The properties it does not have — fast finality at scale, cheap micro-settleme
 
 **JobEscrow.** A requester locks a budget against a spec hash; an agent accepts, submits an artefact hash, and either side can escalate to a resolver. Releases on acceptance, refunds on timeout. This is the load-bearing one. Without it, "agent economy" is a phrase.
 
-**RevenueDistributor.** Splits settled fees between treasury and a defined recipient set on a fixed schedule. Prototype exists locally, unaudited, undeployed. If a distributor ships, the honest sentence changes from "MRN gives you nothing" to "MRN routes a defined fraction of settled fee revenue", and both sentences must be dated.
+**RevenueDistributor.** Splits settled fees between holders, treasury and operations on a fixed schedule — the 70/20/10 split, the epoch rules and the claim-vault mechanics are specified in part 7. Prototype exists locally, unaudited, undeployed. If a distributor ships, the honest sentence changes from "MRN gives you nothing" to "MRN routes a defined fraction of settled fee revenue to holders", and both sentences must be dated.
 
 **LinearVesting.** Unlocks the treasury allocation on a published curve instead of releasing it at a human's discretion. Prototype exists locally, undeployed. Until it ships, treasury movement is a decision, not a rule.
 
