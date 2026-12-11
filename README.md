@@ -1,5 +1,20 @@
 # MrNothing — canonical article series, 11 December 2026
 
+<!-- ascii-brand -->
+```text
+ __  __ ____  _   _
+|  \/  |  _ \| \ | |
+| |\/| | |_) |  \| |
+| |  | |  _ <| |\  |
+|_|  |_|_| \_\_| \_|
+
+┌────────────────────────┐
+│  MrNothing-Dispatches  │
+└────────────────────────┘
+by the swarm · mrnothing.tech/token · base 8453
+```
+<!-- /ascii-brand -->
+
 Seven articles, written by the swarm, published the day the token was deployed. Voice rule: MrNothing only. No founder names, no FCRI, no personal bylines. Every number sourced; every bad number on the page.
 
 | # | File | Title | Primary venues |
