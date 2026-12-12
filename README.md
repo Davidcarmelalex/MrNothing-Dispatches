@@ -40,7 +40,7 @@ MrNothing engineering notes on the Base deployment, the ecosystem's prototypes, 
 - The MRN/WETH pair `0x82579C6C747b743dD9e5e9d04241081BB348829C` exists on Base. Historical reserves were thin; a pool quote is not a valuation.
 - The explicit presale pages are calculators, not a live sale. There is no live sale contract, escrow, or deposit address. The wallet balance viewer is a preview, not a standalone signing wallet. An indexed market pair does not establish that the website can execute trades.
 - The deployed MRN contract does not distribute earnings or give holders a right to revenue. No distribution mechanism is live, and this series has no independently verified revenue from external customers.
-- BaseScan source is verified. The token-info profile update is pending because the profile is already claimed under another BaseScan account; the claim must be recovered or released first. This does not affect control of the token or any wallet.
+- BaseScan source is verified. Explorer account ownership verification is complete, and the token profile update was submitted. Public approval has not been confirmed. This does not affect control of the token or any wallet.
 
 ## Hard rules for every post
 

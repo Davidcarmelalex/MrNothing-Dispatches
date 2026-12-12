@@ -45,7 +45,7 @@ No Critical, High or Medium findings in the contract itself.
 | R4 | Medium | No independent audit, no formal verification, no fuzzing suite | Buy a review before any volume; publish scope and remediation |
 | R5 | Medium | No distributor or vesting deployed; the token does not grant holders payout rights | Document the difference between current contract and proposals |
 | R6 | Low | Public swap submission can be exposed to MEV | Do not represent private routing or UI checks as verified protection |
-| R7 | Low | Token-info profile pending: an existing BaseScan account has already claimed it | Recover or release the claim through BaseScan; separate from source verification |
+| R7 | Low | Explorer account ownership verified; token profile update submitted | Public approval has not been confirmed; separate from source verification |
 
 ## Live assertions run (all pass)
 

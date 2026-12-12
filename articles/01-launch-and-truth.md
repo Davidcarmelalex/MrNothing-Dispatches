@@ -41,7 +41,7 @@ Also true: the LP tokens (7.2877 of them) are 100% in a hot wallet with no locke
 
 - No presale. No sale contract. The `presale-preview.html` page is a deterministic simulation, not a purchase page.
 - `RevenueDistributor` and `LinearVesting` exist as local prototypes. Neither is deployed.
-- BaseScan source is verified. The token-info profile update is pending because the profile is already claimed under another BaseScan account; the claim must be recovered or released first. This does not affect control of the token or any wallet.
+- BaseScan source is verified. Explorer account ownership verification is complete, and the token profile update was submitted. Public approval has not been confirmed. This does not affect control of the token or any wallet.
 - CoinGecko not submitted. GeckoTerminal picked the pair up on its own and DEXScreener indexed it without help.
 - No independent security audit. Source verification is not an audit; it only means a human can read the code.
 
