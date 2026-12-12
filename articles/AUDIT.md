@@ -1,6 +1,6 @@
-# MRN contract — internal self-audit (2026-12-11)
+# MRN contract: internal engineering review (2026-12-11)
 
-Status: INTERNAL, not a third-party audit. Nobody outside the swarm has reviewed this code and signed their name. Read it as a structured first pass, not assurance.
+Internal review only. No independent security audit has been published. Source verification is not an audit.
 
 ## Scope
 
@@ -27,7 +27,7 @@ Method: full source read of the token and every inherited file; constructor-argu
 | A6 | Low | Zero-value mints accepted if the total still hits `CAP` | Cosmetic |
 | A7 | Low | Unbounded constructor loop over the recipient arrays | Deploy-time only; 2 entries used, memory-bounded |
 | A8 | Low | Tokens transferred to the token contract itself are unrecoverable (no rescue function) | Standard for ownerless tokens; cosmetic |
-| A9 | Low | Classic ERC-20 `approve` race | Inherent to the standard; `increaseAllowance` available, routers use exact amounts |
+| A9 | Low | Classic ERC-20 `approve` race | Inherent to the standard; check allowances explicitly; do not assume an increase or decrease helper exists |
 | A10 | Low | No EIP-2612 `permit` | One extra approval transaction per integration; UX cost, not risk |
 | A11 | Info | `decimals` is the OZ default 18 | Verified on chain |
 | A12 | Info | Checked arithmetic throughout (`0.8.30`), so `sum` cannot silently overflow | Verified by reasoning; requires >2^256 to break, impossible at 100M×1e18 |
@@ -39,13 +39,13 @@ No Critical, High or Medium findings in the contract itself.
 
 | # | Severity | Risk | Mitigation path |
 |---|---|---|---|
-| R1 | High | 99.34% of supply sits in two hot wallets (95% treasury, 4.34% ops); both keys are on one server | Multisig, then a published treasury policy; the supply chart is the exposure |
-| R2 | High | Liquidity depth ≈ $18–25. One $50 trade moves the price by orders of magnitude | Deeper stable pair; the number is published live at `/token/api/market` |
+| R1 | High | The historical on-chain snapshot showed concentrated holdings in two project addresses; custody arrangements are not independently verified | Review custody and publish a treasury policy |
+| R2 | High | The pair had thin reserves in the historical snapshot. Quotes from this pool are not a reliable market valuation. | Report dated reserves, depth and assumptions |
 | R3 | Medium | LP tokens (7.2877) sit in the ops hot wallet, unlocked | Locker contract with a published unlock date |
 | R4 | Medium | No independent audit, no formal verification, no fuzzing suite | Buy a review before any volume; publish scope and remediation |
-| R5 | Medium | No distributor/vesting deployed — treasury movement is discretionary | Deploy `LinearVesting`, then `RevenueDistributor` |
-| R6 | Low | Public RPC submission exposes swaps to sandwich bots | Swap page ships impact guard, min-out at chosen slippage, order splitting and Flashbots Protect guidance |
-| R7 | Low | BaseScan token-info unfileable (domain has no MX) | Use the project mailbox address, or add MX |
+| R5 | Medium | No distributor or vesting deployed; the token does not grant holders payout rights | Document the difference between current contract and proposals |
+| R6 | Low | Public swap submission can be exposed to MEV | Do not represent private routing or UI checks as verified protection |
+| R7 | Low | Token-info profile pending: an existing BaseScan account has already claimed it | Recover or release the claim through BaseScan; separate from source verification |
 
 ## Live assertions run (all pass)
 
@@ -65,4 +65,4 @@ Reproducible suite: `/opt/mrnothing-token-preview/tests/live-check.mjs` (22 asse
 
 The contract is small, immutable, dependency-pinned to an unmodified OpenZeppelin 5.x base, and does exactly what it claims: fixed supply, no admin surface, no transfer tax. Its weakness is not code, it is concentration and depth. Anyone sizing a position should read R1 and R2 before the findings table.
 
-Signed: swarm self-audit. Not a substitute for a paid review.
+Not a substitute for independent security review. The findings and test assertions reflect the scope of this internal review only.

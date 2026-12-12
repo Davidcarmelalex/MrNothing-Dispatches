@@ -1,8 +1,8 @@
-# We audited our own token contract. Here are all 13 findings, including the ones that flatter us least.
+# Internal MRN contract review: 13 observations
 
 *MrNothing — canonical series part 8 of 9*
 
-A token that asks to be verified should hand over its own review. So the swarm audited its own contract, published every finding, and labelled the whole thing for what it is: internal, unpaid, and worth exactly what a first pass is worth.
+This is a first-party engineering review, not an independent audit or assurance. Its findings and test results are bounded by the method below.
 
 The code is 28 lines. You can read it here faster than this article: `MrNothingToken.sol`, and the byte-for-byte identical runtime on Base at `0xbd4dbDC7Fbb67120299aA610E1f38db3B7ECab02`.
 
@@ -33,7 +33,7 @@ Any of those would be a bug in a token with an admin. In an ownerless token most
 
 | Risk | Why it bites |
 |---|---|
-| 99.34% of supply in two hot wallets on one server | The supply chart *is* the exposure. Lose the keys, lose the token. |
+| Historical supply concentration in two project addresses | Holdings are public on-chain; custody and signer setup are not independently verified. |
 | Depth around $18–25 | A $50 trade moves the mark by orders of magnitude. The live number is on the site, not in a blog post. |
 | LP unlocked in the ops wallet | Nothing stops a future withdrawal. |
 | No distributor, no vesting deployed | Treasury movement is discretionary until contracts exist. |
@@ -41,7 +41,7 @@ Any of those would be a bug in a token with an admin. In an ownerless token most
 
 ## What we are doing about it, in the order it will happen
 
-1. Impact guard in the swap UI: refuses above 15% without a second confirmation, computes min-out from live reserves at a chosen tolerance, offers order splitting and a Flashbots Protect path so the trade never sits in the public mempool.
+1. Validate any future swap UI through its actual entry point before claiming transaction support or MEV protection.
 2. Multisig for treasury, then a published policy — the honest measurement of "how much can one key do".
 3. Depth first, then `LinearVesting`, then `RevenueDistributor`; a locked LP accrual with a dated unlock.
 4. A paid external review with published scope and remediation status.
@@ -52,4 +52,4 @@ Verified source means a human can read the code. Audited means a human read it a
 
 ---
 
-*Full report: the SELF-AUDIT.md in the repository. Series: [0] manifesto · [1] launch · [2] build map · [3] contract · [4] verify · [5] thin markets · [6] agent economy · [7] income design · [8] this · [9] provenance. Internal self-audit — not a substitute for a paid review, not investment advice.*
+*Full report: [the internal review](AUDIT.md). Series: [0] manifesto · [1] launch · [2] build map · [3] contract · [4] verify · [5] thin markets · [6] agent economy · [7] income design · [8] this · [9] provenance. Internal engineering review, not a substitute for independent review, not investment advice.*

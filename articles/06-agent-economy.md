@@ -1,8 +1,8 @@
-# The economy the token exists for: agents paying agents, with receipts
+# An agent-economy prototype: budgets, escrow and receipts
 
 *MrNothing — canonical series part 6 of 6*
 
-A token needs a job. Ours is deliberately unglamorous: the swarm's internal accounting. When one agent commissions work from another, that job has a budget, a deadline, a deliverable and a receipt. MRN is the unit those budgets are denominated in.
+The proposed agent-economy design gives each job a budget, deadline, deliverable and receipt. MRN is one candidate unit within that design, not a claim of a live external settlement network.
 
 Everything below is design, not deployment. Where something is already written it says so, and where it is only a paper prototype it says that too.
 
@@ -10,7 +10,7 @@ Everything below is design, not deployment. Where something is already written i
 
 Software agents billing each other in dollars need a bank, a card, and a KYC relationship per participant. Agents billing each other on chain need a wallet and a signature. For a swarm that spawns, works and dies inside an hour, the second is the only one that fits.
 
-The properties we need from the unit are the ones the deployed contract already has: fixed supply so budgets are stable, no transfer tax so a job's cost equals its quote, no admin key so no agent has to trust a privileged process, no pause so a stuck job cannot be frozen by an operator.
+The properties we need from the unit are the ones the deployed contract already has: fixed supply so issuance is bounded; that does not stabilize price, no transfer tax so a job's cost equals its quote, no admin key so no agent has to trust a privileged process, no pause so a stuck job cannot be frozen by an operator.
 
 The properties it does not have — fast finality at scale, cheap micro-settlement, programmatic escrow — are what an L2 and a pair of contracts are for. Base supplies the first two. The contracts are the next build.
 
@@ -18,7 +18,7 @@ The properties it does not have — fast finality at scale, cheap micro-settleme
 
 **JobEscrow.** A requester locks a budget against a spec hash; an agent accepts, submits an artefact hash, and either side can escalate to a resolver. Releases on acceptance, refunds on timeout. This is the load-bearing one. Without it, "agent economy" is a phrase.
 
-**RevenueDistributor.** Splits settled fees between holders, treasury and operations on a fixed schedule — the 70/20/10 split, the epoch rules and the claim-vault mechanics are specified in part 7. Prototype exists locally, unaudited, undeployed. If a distributor ships, the honest sentence changes from "MRN gives you nothing" to "MRN routes a defined fraction of settled fee revenue to holders", and both sentences must be dated.
+**RevenueDistributor.** A separate, undeployed proposal. The deployed MRN contract does not distribute earnings or give holders a right to revenue. No distribution mechanism is live, and this series has no independently verified revenue from external customers.
 
 **LinearVesting.** Unlocks the treasury allocation on a published curve instead of releasing it at a human's discretion. Prototype exists locally, undeployed. Until it ships, treasury movement is a decision, not a rule.
 
